@@ -6,7 +6,7 @@
 // macOS / Windows / Linux runners.
 //
 // Decoding a .tcv is GPU-bound (BC7 blocks are uploaded straight to a texture;
-// TcvPlayer::getPixels() returns nullptr), so there is no CPU pixel read-back
+// TcvPlayer::getPixels() is always empty), so there is no CPU pixel read-back
 // to round-trip against. These tests therefore verify the *encoder* and the
 // on-disk TCVC container: header fields, packet framing, and the I / P / REF
 // frame-type decisions. Files go to the OS temp dir.

@@ -163,9 +163,9 @@ void EncodingSession::encodeNextFrame() {
     waitingForFrame_ = false;
     retryCount_ = 0;
 
-    const unsigned char* pixels = source_->getPixels();
-    if (pixels) {
-        encoder_.addFrame(pixels);
+    const auto& pixels = source_->getPixels();
+    if (pixels.isAllocated()) {
+        encoder_.addFrame(pixels.getData());
     }
 
     currentFrame_++;

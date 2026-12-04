@@ -417,8 +417,8 @@ public:
     // Pixel access (not available - TCV uses GPU-compressed textures)
     // =========================================================================
 
-    unsigned char* getPixels() override { return nullptr; }
-    const unsigned char* getPixels() const override { return nullptr; }
+    // Always empty: frames go straight to the GPU, there is no CPU RGBA mirror.
+    const tc::Pixels& getPixels() const override { return emptyPixels_; }
 
 protected:
     void playImpl() override {
@@ -1008,6 +1008,8 @@ private:
                                        << soundBuffer->getDuration() << "s duration";
         }
     }
+
+    tc::Pixels emptyPixels_;
 };
 
 } // namespace tcx::tcv
