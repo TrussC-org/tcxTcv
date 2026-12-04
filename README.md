@@ -127,6 +127,7 @@ encoder.end();
 
 ## Dependencies
 
+- TrussC v0.9.0 以降（v0.2.0 から。TrussC v0.8 系には tcxTcv v0.1.0 を使う）
 - LZ4 (bundled in libs/)
 - bc7enc (header-only, MIT)
 - bcdec (header-only, MIT)
