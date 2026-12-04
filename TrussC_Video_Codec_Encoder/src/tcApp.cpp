@@ -485,9 +485,9 @@ void tcApp::keyPressed(int key) {
     }
 }
 
-void tcApp::filesDropped(const vector<string>& files) {
+void tcApp::filesDropped(const vector<fs::path>& files) {
     for (const auto& file : files) {
-        addToQueue(file);
+        addToQueue(file.string());
     }
 
     if (state_ == State::Idle) {

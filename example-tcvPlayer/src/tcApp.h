@@ -19,7 +19,7 @@ public:
     void mousePressed(const MouseEventArgs& e) override;
     void mouseDragged(const MouseDragEventArgs& e) override;
     void mouseReleased(const MouseEventArgs& e) override;
-    void filesDropped(const vector<string>& files) override;
+    void filesDropped(const vector<fs::path>& files) override;
 
 private:
     TcvPlayer player_;
@@ -35,7 +35,7 @@ private:
     bool isDraggingSeekbar_ = false;
     bool wasPlayingBeforeDrag_ = false;
 
-    void loadVideo(const string& path);
+    void loadVideo(const fs::path& path);
     void updateSeekbarFromMouse(float x);
     bool isInsideSeekbar(float x, float y);
 };

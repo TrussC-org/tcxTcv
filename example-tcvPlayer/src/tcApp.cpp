@@ -13,7 +13,7 @@ void tcApp::setup() {
     }
 
     // Try to load sample.tcv from data folder
-    string samplePath = getDataPath("sample.tcv");
+    const auto samplePath = getDataPath("sample.tcv");
     if (filesystem::exists(samplePath)) {
         loadVideo(samplePath);
     }
@@ -165,13 +165,13 @@ void tcApp::keyPressed(int key) {
     }
 }
 
-void tcApp::filesDropped(const vector<string>& files) {
+void tcApp::filesDropped(const vector<fs::path>& files) {
     if (!files.empty()) {
         loadVideo(files[0]);
     }
 }
 
-void tcApp::loadVideo(const string& path) {
+void tcApp::loadVideo(const fs::path& path) {
     if (player_.load(path)) {
         loaded_ = true;
         player_.play();
